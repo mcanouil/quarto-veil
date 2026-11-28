@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: Fall back to slide level 2 when the writer gives no number for it, so Reveal.js decks render with Quarto 2.
+- build: Update the vendored Lua modules to 2.14.0 and the schema module to 2.4.0.
 
 ## 0.4.3 (2026-11-23)
 
