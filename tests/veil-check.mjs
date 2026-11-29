@@ -381,16 +381,16 @@ async function revealDeck(t, ctx) {
   await page.setViewportSize({ width: 375, height: 667 });
   t.ok(await waitTrue(page, () => window.Reveal.isScrollView()), 'a narrow window shows the deck in scroll view');
   const narrow = await page.evaluate(() => {
-    const paged = (id) => Boolean(document.getElementById(id)?.closest('.scroll-page'));
-    const emptyPages = () => [...document.querySelectorAll('.scroll-page')]
-      .filter((p) => !p.querySelector('section')).length;
     window.Veil.show('expert');
-    const shown = { scroll: window.Reveal.isScrollView(), paged: paged('expert') };
+    const shown = {
+      scroll: window.Reveal.isScrollView(),
+      paged: Boolean(document.getElementById('expert')?.closest('.scroll-page')),
+    };
     window.Veil.hide('expert');
     const hidden = {
       scroll: window.Reveal.isScrollView(),
       gone: document.getElementById('expert') === null,
-      empty: emptyPages(),
+      empty: [...document.querySelectorAll('.scroll-page')].filter((p) => !p.querySelector('section')).length,
     };
     return { shown, hidden };
   });

@@ -378,18 +378,20 @@
 
   // Scroll view writes back the HTML that it saved when it started, so a
   // change made in scroll view is lost. Thus the adapter stops scroll view,
-  // makes the change, and starts scroll view again.
-  // Reveal.js starts scroll view in `layout()` when the window is not wider
-  // than `scrollActivationWidth`, and `layout()` also runs when scroll view
-  // stops. Thus the adapter unsets this width for the time of the change.
+  // makes the change, and starts scroll view again. Reveal.js 5.1.0 starts
+  // scroll view again in `layout()` for a window that is not wider than
+  // `scrollActivationWidth` (hakimel/reveal.js#3688), so the adapter unsets
+  // this width for the time of the change. It sets the field of the live
+  // configuration, because `configure()` would run `layout()`.
   function change(resolved, source) {
     var deck = adapter.deck;
     var ready = deck.isReady();
     var inScroll = ready && deck.isScrollView();
+    var config = ready ? deck.getConfig() : null;
     var activationWidth = null;
     if (inScroll) {
-      activationWidth = deck.getConfig().scrollActivationWidth;
-      deck.configure({ scrollActivationWidth: null });
+      activationWidth = config.scrollActivationWidth;
+      config.scrollActivationWidth = null;
       deck.toggleScrollView(false);
     }
     var current = ready ? deck.getCurrentSlide() : null;
@@ -411,7 +413,7 @@
     }
     if (inScroll) {
       deck.toggleScrollView(true);
-      deck.configure({ scrollActivationWidth: activationWidth });
+      config.scrollActivationWidth = activationWidth;
     }
   }
 
