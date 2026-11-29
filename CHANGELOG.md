@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.5 (2026-11-29)
+
 - fix: A slide that a change shows in the scroll view of a narrow window now gets its own page, so the reader can reach it, and a slide that a change hides leaves no empty page.
 
 ## 0.4.4 (2026-11-28)
