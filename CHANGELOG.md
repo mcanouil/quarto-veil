@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A slide that a change shows in the scroll view of a narrow window now gets its own page, so the reader can reach it, and a slide that a change hides leaves no empty page.
+
 ## 0.4.4 (2026-11-28)
 
 - fix: Fall back to slide level 2 when the writer gives no number for it, so Reveal.js decks render with Quarto 2.

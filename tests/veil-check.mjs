@@ -377,6 +377,27 @@ async function revealDeck(t, ctx) {
   t.ok(scroll.left && scroll.goneAfter && scroll.total === 7, 'a change in scroll view stays after scroll view stops', scroll);
   t.equal(errors.length, 0, 'scroll view gives no page error', errors);
 
+  ({ page, errors } = await ctx.open(''));
+  await page.setViewportSize({ width: 375, height: 667 });
+  t.ok(await waitTrue(page, () => window.Reveal.isScrollView()), 'a narrow window shows the deck in scroll view');
+  const narrow = await page.evaluate(() => {
+    const paged = (id) => Boolean(document.getElementById(id)?.closest('.scroll-page'));
+    const emptyPages = () => [...document.querySelectorAll('.scroll-page')]
+      .filter((p) => !p.querySelector('section')).length;
+    window.Veil.show('expert');
+    const shown = { scroll: window.Reveal.isScrollView(), paged: paged('expert') };
+    window.Veil.hide('expert');
+    const hidden = {
+      scroll: window.Reveal.isScrollView(),
+      gone: document.getElementById('expert') === null,
+      empty: emptyPages(),
+    };
+    return { shown, hidden };
+  });
+  t.ok(narrow.shown.scroll && narrow.shown.paged, 'a slide that a change shows in a narrow window gets a scroll view page', narrow);
+  t.ok(narrow.hidden.scroll && narrow.hidden.gone && narrow.hidden.empty === 0, 'a slide that a change hides in a narrow window leaves no empty page', narrow);
+  t.equal(errors.length, 0, 'scroll view in a narrow window gives no page error', errors);
+
   ({ page, errors } = await ctx.open('?print-pdf&veil=level:1'));
   await page.waitForSelector('.pdf-page', { timeout: 10000 });
   const printed = await page.evaluate(() => ({
