@@ -29,10 +29,10 @@ website:
   # The card is committed; see assets/social/README.md.
   open-graph:
     image: assets/social/og-image.png
-    image-alt: "Social card for quarto-veil: the name in monospace over the tagline 'Tag content in groups and show or hide each one per audience.', beside a code window titled document.qmd whose front matter declares a hidden expert group above a div shown only to experts."
+    image-alt: "Social card for quarto-veil: the name over the line 'Tag content in groups and show or hide each group per audience.', with the type filter and revealjs-plugin under a thin line."
   twitter-card:
     image: assets/social/og-image.png
-    image-alt: "Social card for quarto-veil: the name in monospace over the tagline 'Tag content in groups and show or hide each one per audience.', beside a code window titled document.qmd whose front matter declares a hidden expert group above a div shown only to experts."
+    image-alt: "Social card for quarto-veil: the name over the line 'Tag content in groups and show or hide each group per audience.', with the type filter and revealjs-plugin under a thin line."
   page-navigation: true
   # atelier defaults search to an overlay button in the navbar. With no navbar
   # the search belongs in the sidebar, as a field rather than a button.
