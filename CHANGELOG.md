@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- build: Update the vendored Lua modules to 2.15.0 and the schema module to 2.5.0.
+- refactor: Check the attributes of each veiled element against the schema in one pass, by class, identifier and element type.
+
 ## 0.4.5 (2026-11-29)
 
 - fix: A slide that a change shows in the scroll view of a narrow window now gets its own page, so the reader can reach it, and a slide that a change hides leaves no empty page.
