@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.6 (2026-12-01)
+
 - build: Update the vendored Lua modules to 2.15.0 and the schema module to 2.5.0.
 - refactor: Check the attributes of each veiled element against the schema in one pass, by class, identifier and element type.
 
