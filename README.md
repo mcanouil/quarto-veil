@@ -45,6 +45,16 @@ This slide is for experts.
 Render the deck, open it and press `u` to bring up the popover.
 The switch for `expert` starts off, and you can turn it on to bring the slide back.
 
+## Turning Veil off
+
+Set `enabled: false` under `extensions.veil` in the front matter of a document, and Veil does nothing there.
+
+```yaml
+extensions:
+  veil:
+    enabled: false
+```
+
 ## Documentation
 
 The full documentation lives at <https://m.canouil.dev/quarto-veil/>: authoring, groups and levels, keys and the popover, state and sharing, static formats, Reveal.js notes, the JavaScript API, and every option.

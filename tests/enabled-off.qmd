@@ -1,0 +1,41 @@
+---
+title: Switch off
+format:
+  html: default
+  revealjs: default
+  typst:
+    keep-typ: true
+filters:
+  - veil
+revealjs-plugins:
+  - veil
+extensions:
+  veil:
+    enabled: false
+    groups:
+      - name: expert
+        level: 2
+        shown: false
+_quarto:
+  tests:
+    html:
+      ensureFileRegexMatches:
+        - ["MKEXPERTDIV"]
+        - ["veil-config"]
+    revealjs:
+      ensureFileRegexMatches:
+        - ["MKEXPERTDIV"]
+        - ["veil-config"]
+    typst:
+      ensureTypstFileRegexMatches:
+        - ["MKEXPERTDIV"]
+        - []
+---
+
+## Section
+
+::: {.veil group="expert"}
+
+Div text MKEXPERTDIV.
+
+:::

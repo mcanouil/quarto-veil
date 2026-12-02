@@ -32,6 +32,7 @@ See [Authoring](authoring.qmd) for the elements that you can tag.
 ```yaml
 extensions:
   veil:
+    enabled: true
     groups:
       - name: advanced
         level: 1
@@ -57,6 +58,7 @@ extensions:
 
 | Option | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `enabled` | boolean | No | `true` | Turn Veil on or off for one document. When it is `false`, the filter changes nothing: veiled content stays as written, and the page has no `#veil-config`, so the browser code does nothing. |
 | `groups` | list | No | discovered | Declared groups, in the order of the popover. |
 | `groups[].name` | string | Yes | | The group name, as used in `group="..."`. |
 | `groups[].level` | integer, `>= 1` | No | | The position on the ladder. Without it, the group is independent. |
