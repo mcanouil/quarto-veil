@@ -7,5 +7,5 @@ authors:
 repository-code: "https://github.com/mcanouil/quarto-veil"
 url: "https://mcanouil.github.io/quarto-veil/"
 license: "MIT License"
-date-released: "2026-12-01"
-version: 0.4.6
+date-released: "2026-12-02"
+version: 0.5.0
