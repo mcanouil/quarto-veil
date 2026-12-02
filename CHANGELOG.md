@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- feat: Add the `enabled` option under `extensions.veil`.
+  Set `enabled: false` in a document and Veil does nothing there: veiled content stays as written and the page holds no Veil configuration.
+
 ## 0.4.6 (2026-12-01)
 
 - build: Update the vendored Lua modules to 2.15.0 and the schema module to 2.5.0.
