@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0 (2026-12-02)
+
 - feat: Add the `enabled` option under `extensions.veil`.
   Set `enabled: false` in a document and Veil does nothing there: veiled content stays as written and the page holds no Veil configuration.
 
