@@ -168,7 +168,7 @@
       return;
     }
     var stored = readStored(key) || { level: null, groups: {} };
-    if (level !== null && resolved.levels.length > 0) {
+    if (level !== null) {
       stored.level = level;
     }
     Object.keys(resolved.independent).forEach(function (name) {

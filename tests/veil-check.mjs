@@ -620,6 +620,9 @@ async function htmlTocAbsolute(t, ctx) {
   await page.evaluate(() => window.Veil.show('expert'));
   t.ok(await link.isVisible(), 'the table of contents entry shows when its section shows');
   t.equal(errors.length, 0, 'the page gives no error', errors);
+
+  await reopen(page, '?veil=level:2');
+  t.equal((await readStored(page)).level, 2, 'a page without a ladder stores the URL level for the next pages');
 }
 
 // The test pages belong to the extension-test project. Without the `root`
