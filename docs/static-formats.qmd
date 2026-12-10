@@ -53,5 +53,6 @@ Veil does not know about it, because the figure itself has no `.veil`.
 
 ## Limits
 
-- Veil does not move the state to another page of a book or a website.
+- In HTML, the runtime keeps the state across the pages of a book or a website.
+  The other formats render each page with its own state.
 - Quarto search indexes hidden content in HTML.

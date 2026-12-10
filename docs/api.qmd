@@ -50,7 +50,7 @@ document.addEventListener('veil:change', function (event) {
 });
 ```
 
-When the runtime starts, it applies the state of the document and the URL, then sends one `veil:ready` event on `document`.
+When the runtime starts, it applies the state of the document, the [state of the session](state.qmd#books-and-websites) and the URL, then sends one `veil:ready` event on `document`.
 The `detail` of the event is the same object that `state()` returns.
 The start does not send `veil:change`.
 Use `veil:ready` to read the state that shows when the page loads.
@@ -72,9 +72,12 @@ Veil.hide('backup');
 Veil.apply('level:1,-backup');
 ```
 
-Each call that changes the state updates the URL, shows the toast, and sends the event.
+Each call that changes the state updates the URL and the state of the session, shows the toast, and sends the event.
 There are two exceptions.
 
 - Veil refuses a state that hides every slide of a Reveal.js deck.
   Veil writes a message in the browser console, and the state does not change.
 - With `toast: false`, there is no toast.
+
+The browser can restore a page from its back and forward cache.
+If the state of the session changed since the reader left the page, the page applies it and sends `veil:change`.
