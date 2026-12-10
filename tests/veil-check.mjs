@@ -652,6 +652,14 @@ async function htmlSession(t, ctx) {
   await page.evaluate(() => window.Veil.setLevel(2));
   t.equal(await page.evaluate(() => sessionStorage.length), 0, 'a page outside a project does not use storage');
 
+  ({ page, errors } = await ctx.open('', { rewrite: ['"root":"."', '"root":".."'] }));
+  await page.evaluate(() => window.Veil.setLevel(2));
+  t.equal(
+    JSON.stringify(await page.evaluate(() => Object.keys(sessionStorage))),
+    JSON.stringify([SESSION_KEY]),
+    'the storage key resolves the project offset against the page URL',
+  );
+
   ({ page, errors } = await ctx.open(''));
   await page.evaluate(() => window.Veil.setLevel(2));
   t.equal(JSON.stringify(await readStored(page)), JSON.stringify({ level: 2, groups: { backup: false } }), 'a change writes the stored state');
