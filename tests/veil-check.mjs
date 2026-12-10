@@ -411,6 +411,7 @@ async function revealDeck(t, ctx) {
   await twoDecks(t, ctx);
   await reloadedDeck(t, ctx);
   await multiplex(t, ctx);
+  await sessionDeck(t, ctx);
 }
 
 function frameDeck(frame) {
@@ -615,9 +616,132 @@ async function htmlTocAbsolute(t, ctx) {
   t.equal(errors.length, 0, 'the page gives no error', errors);
 }
 
+// A page of a Quarto book or website has this meta. The test pages are
+// rendered outside a website, so the checks add it to act as a website page.
+const QUARTO_PAGE = ['<head>', '<head><meta name="quarto:offset" content="./">'];
+const SESSION_KEY = 'veil:/';
+
+const readStored = (page) => page.evaluate((key) => JSON.parse(sessionStorage.getItem(key)), SESSION_KEY);
+
+const writeStored = (page, value) => page.evaluate(
+  ([key, v]) => sessionStorage.setItem(key, typeof v === 'string' ? v : JSON.stringify(v)),
+  [SESSION_KEY, value],
+);
+
+// Opens the page again in the same tab, so that it keeps its sessionStorage.
+async function reopen(page, query) {
+  await page.goto(page.url().split('?')[0] + query, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.classList.contains('veil-ready'), null, { timeout: 5000 });
+}
+
+const stateOf = (page) => page.evaluate(() => window.Veil.state());
+
+async function htmlSession(t, ctx) {
+  ctx.only('html');
+
+  let { page, errors } = await ctx.open('');
+  await page.evaluate(() => window.Veil.setLevel(2));
+  t.equal(await page.evaluate(() => sessionStorage.length), 0, 'a page outside a project does not use storage');
+
+  ({ page, errors } = await ctx.open('', { rewrite: QUARTO_PAGE }));
+  await page.evaluate(() => window.Veil.setLevel(2));
+  t.equal(JSON.stringify(await readStored(page)), JSON.stringify({ level: 2, groups: { backup: false } }), 'a change writes the stored state');
+  await reopen(page, '');
+  t.equal((await stateOf(page)).text, 'level:2,-backup', 'the next page starts with the stored state');
+  t.equal(await page.evaluate(() => location.search), '', 'the start with a stored state does not write the URL');
+
+  await writeStored(page, { level: 5, groups: { other: true } });
+  await reopen(page, '');
+  t.equal((await stateOf(page)).level, 2, 'a stored level above the levels of the page gives the highest level of the page');
+  t.equal(JSON.stringify(await readStored(page)), JSON.stringify({ level: 5, groups: { other: true } }), 'a plain start does not write the stored state');
+
+  await page.evaluate(() => window.Veil.show('backup'));
+  t.equal(
+    JSON.stringify(await readStored(page)),
+    JSON.stringify({ level: 5, groups: { other: true, backup: true } }),
+    'a group change keeps the stored level and the groups of other pages',
+  );
+  await page.evaluate(() => window.Veil.setLevel(1));
+  t.equal((await readStored(page)).level, 1, 'a level change writes the stored level');
+
+  await reopen(page, '?veil=level:2,-backup');
+  t.equal(
+    JSON.stringify(await readStored(page)),
+    JSON.stringify({ level: 2, groups: { other: true, backup: false } }),
+    'a URL state at start goes into the stored state',
+  );
+  await reopen(page, '?veil=backup');
+  const seeded = await readStored(page);
+  t.ok(seeded.level === 2 && seeded.groups.backup === true, 'a URL state without a level keeps the stored level', seeded);
+
+  await writeStored(page, { level: 2, groups: {} });
+  await reopen(page, '?veil=level:0');
+  t.equal((await stateOf(page)).level, 0, 'the URL state wins over the stored state');
+
+  await writeStored(page, 'not json');
+  await reopen(page, '');
+  t.equal((await stateOf(page)).text, 'level:1,-backup', 'a stored value that is not JSON gives the document state');
+
+  await writeStored(page, { level: 0, groups: {} });
+  await reopen(page, '');
+  await writeStored(page, { level: 2, groups: {} });
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  t.equal((await stateOf(page)).level, 2, 'a page from the back and forward cache applies the stored state');
+  await writeStored(page, { level: 0, groups: {} });
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false })));
+  t.equal((await stateOf(page)).level, 2, 'a page that is not from the cache keeps its state on pageshow');
+  t.equal(errors.length, 0, 'the stored state gives no page error', errors);
+
+  const blocked = () => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('blocked'); } });
+  };
+  ({ page, errors } = await ctx.open('', { rewrite: QUARTO_PAGE, init: blocked }));
+  await page.evaluate(() => window.Veil.setLevel(2));
+  t.equal(await page.evaluate(() => location.search), '?veil=level:2,-backup', 'blocked storage keeps the state per page');
+  t.equal(errors.length, 0, 'blocked storage gives no page error', errors);
+
+  const unknownGroup = () => {
+    sessionStorage.setItem('veil:/', JSON.stringify({ level: 1, groups: { other: true } }));
+    window.veilLogs = [];
+    const info = console.info;
+    console.info = (...parts) => {
+      window.veilLogs.push(parts.join(' '));
+      info.apply(console, parts);
+    };
+  };
+  ({ page, errors } = await ctx.open('', { rewrite: QUARTO_PAGE, init: unknownGroup }));
+  const logs = await page.evaluate(() => window.veilLogs);
+  t.ok(!logs.some((line) => line.includes('ignored')), 'a stored group of another page gives no console message', logs);
+  t.equal(errors.length, 0, 'a stored group of another page gives no page error', errors);
+}
+
+async function sessionDeck(t, ctx) {
+  const documentText = (await stateOf((await ctx.open('')).page)).text;
+  const storedOnlyText = (await stateOf((await ctx.open('?veil=level:0,-main')).page)).text;
+
+  const hidesAll = () => {
+    sessionStorage.setItem('veil:/', JSON.stringify({ level: 0, groups: { main: false, extra: false } }));
+  };
+  let { page, errors } = await ctx.open('', { rewrite: QUARTO_PAGE, init: hidesAll });
+  t.equal((await stateOf(page)).text, documentText, 'a stored state that hides every slide is not applied');
+  t.equal(
+    JSON.stringify(await readStored(page)),
+    JSON.stringify({ level: 0, groups: { main: false, extra: false } }),
+    'a stored state that hides every slide stays in storage',
+  );
+
+  const hidesMain = () => {
+    sessionStorage.setItem('veil:/', JSON.stringify({ level: 0, groups: { main: false } }));
+  };
+  ({ page, errors } = await ctx.open('?veil=-extra', { rewrite: QUARTO_PAGE, init: hidesMain }));
+  t.equal((await stateOf(page)).text, storedOnlyText, 'when the stored and URL states hide every slide, the deck takes the stored state');
+  t.equal(errors.length, 0, 'the stored state gives no page error in a deck', errors);
+}
+
 export const tests = {
   'html-basic.qmd': htmlBasic,
   'html-toc-absolute.qmd': htmlTocAbsolute,
+  'html-session.qmd': htmlSession,
   'reveal-structure.qmd': revealStructure,
   'no-veil-runtime.qmd': noVeilRuntime,
   'reveal-deck.qmd': revealDeck,

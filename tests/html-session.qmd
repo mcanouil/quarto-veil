@@ -1,0 +1,46 @@
+---
+title: Session state
+format:
+  html:
+    toc: true
+filters:
+  - veil
+extensions:
+  veil:
+    groups:
+      - name: advanced
+        level: 1
+        shown: true
+        label: Advanced
+      - name: expert
+        level: 2
+        shown: false
+        label: Expert
+      - name: backup
+        shown: false
+        label: Backup
+_quarto:
+  tests:
+    run:
+      extension-test:
+        description: The state of the session in a book or a website.
+        check: "node veil-check.mjs"
+---
+
+## Introduction
+
+Plain text.
+
+## Advanced section {#sec-advanced .veil group="advanced"}
+
+Advanced text.
+
+## Expert section {#sec-expert .veil group="expert"}
+
+Expert text.
+
+::: {#div-backup .veil group="backup"}
+
+Backup text.
+
+:::
