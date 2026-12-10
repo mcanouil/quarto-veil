@@ -109,16 +109,15 @@
     }
   }
 
-  // The `sessionStorage` key of the Quarto book or website that holds the
-  // page, or null outside a project. Quarto writes `quarto:offset` in each
-  // page of a project: the relative path from the page to the project root.
+  // The `sessionStorage` key of the Quarto project that holds the page, or
+  // null outside a project. `config.root` is the relative path from the page
+  // to the project root.
   function storageKey() {
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    if (!meta) {
+    if (typeof core.config.root !== 'string') {
       return null;
     }
     try {
-      return 'veil:' + new URL(meta.getAttribute('content') || './', window.location.href).pathname;
+      return 'veil:' + new URL(core.config.root || '.', window.location.href).pathname;
     } catch (error) {
       log('info', 'the project root cannot be read: ' + error.message);
       return null;
@@ -160,16 +159,30 @@
     return tokens.join(',');
   }
 
+  // The last valid `level:N` of a state text, or null.
+  function levelOf(text) {
+    var level = null;
+    String(text || '').split(',').forEach(function (raw) {
+      var match = /^level:(\d+)$/.exec(raw.trim());
+      if (match) {
+        level = parseInt(match[1], 10);
+      }
+    });
+    return level;
+  }
+
   // Other pages of the project can have other groups and levels, so the page
-  // writes only the keys that it owns, and keeps the others.
-  function remember(resolved, withLevel) {
+  // writes only the keys that it owns, and keeps the others. `level` is the
+  // level that the reader asked for, which can be above the levels of this
+  // page, or null to keep the stored level.
+  function remember(resolved, level) {
     var key = storageKey();
     if (key === null) {
       return;
     }
     var stored = readStored() || { level: null, groups: {} };
-    if (withLevel && resolved.levels.length > 0) {
-      stored.level = resolved.setting;
+    if (level !== null && resolved.levels.length > 0) {
+      stored.level = level;
     }
     Object.keys(resolved.independent).forEach(function (name) {
       stored.groups[name] = resolved.independent[name];
@@ -229,18 +242,24 @@
     return core.started;
   }
 
-  // `remembers` is false when the change comes from the stored state itself.
-  function commit(next, ladderAction, remembers) {
+  // `options.level` is the level that the reader asked for. Without it, the
+  // stored level follows a change of the ladder setting. `options.remember`
+  // is false when the change comes from the stored state itself.
+  function commit(next, ladderAction, options) {
+    var settings = options || {};
     if (!accepts(core.adapter, next)) {
       log('warn', 'the state "' + window.VeilState.format(next) + '" is not applied, because it hides all the content');
       return;
     }
     var before = core.resolved;
     core.resolved = next;
-    core.adapter.apply(next);
-    if (remembers !== false) {
-      remember(next, before.setting !== next.setting);
+    // The adapter can start another change while it applies this one, so the
+    // storage gets this state first, and the newer state after it.
+    if (settings.remember !== false) {
+      var level = typeof settings.level === 'number' ? settings.level : null;
+      remember(next, level !== null || before.setting === next.setting ? level : next.setting);
     }
+    core.adapter.apply(next);
     // A change can start another change while it runs (for example from a
     // Reveal.js event), so the URL and the event use the latest state.
     var state = snapshot(core.resolved);
@@ -286,12 +305,14 @@
     },
     setLevel: function (level) {
       if (ready()) {
-        commit(applyText(core.resolved, 'level:' + parseInt(level, 10)), true);
+        var text = 'level:' + parseInt(level, 10);
+        commit(applyText(core.resolved, text), true, { level: levelOf(text) });
       }
     },
     apply: function (state) {
       if (ready()) {
-        commit(applyText(core.resolved, String(state || '')), false);
+        var text = String(state || '');
+        commit(applyText(core.resolved, text), false, { level: levelOf(text) });
       }
     },
     state: function () {
@@ -354,7 +375,7 @@
       log('warn', 'the URL state "' + text + '" hides all the content, so veil does not apply it');
       return storedState;
     }
-    remember(urlState, /(^|,)\s*level:/.test(text));
+    remember(urlState, levelOf(text));
     return urlState;
   }
 
@@ -410,7 +431,7 @@
     }
     var next = window.VeilState.apply(core.resolved, storedText(stored))[0];
     if (window.VeilState.format(next) !== window.VeilState.format(core.resolved)) {
-      commit(next, false, false);
+      commit(next, false, { remember: false });
     }
   });
 
