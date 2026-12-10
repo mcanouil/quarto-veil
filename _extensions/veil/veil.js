@@ -126,8 +126,7 @@
 
   // The stored state: `{ level: number|null, groups: { name: boolean } }`,
   // or null.
-  function readStored() {
-    var key = storageKey();
+  function readStored(key) {
     if (key === null) {
       return null;
     }
@@ -159,18 +158,6 @@
     return tokens.join(',');
   }
 
-  // The last valid `level:N` of a state text, or null.
-  function levelOf(text) {
-    var level = null;
-    String(text || '').split(',').forEach(function (raw) {
-      var match = /^level:(\d+)$/.exec(raw.trim());
-      if (match) {
-        level = parseInt(match[1], 10);
-      }
-    });
-    return level;
-  }
-
   // Other pages of the project can have other groups and levels, so the page
   // writes only the keys that it owns, and keeps the others. `level` is the
   // level that the reader asked for, which can be above the levels of this
@@ -180,7 +167,7 @@
     if (key === null) {
       return;
     }
-    var stored = readStored() || { level: null, groups: {} };
+    var stored = readStored(key) || { level: null, groups: {} };
     if (level !== null && resolved.levels.length > 0) {
       stored.level = level;
     }
@@ -257,7 +244,10 @@
     // storage gets this state first, and the newer state after it.
     if (settings.remember !== false) {
       var level = typeof settings.level === 'number' ? settings.level : null;
-      remember(next, level !== null || before.setting === next.setting ? level : next.setting);
+      if (level === null && before.setting !== next.setting) {
+        level = next.setting;
+      }
+      remember(next, level);
     }
     core.adapter.apply(next);
     // A change can start another change while it runs (for example from a
@@ -306,13 +296,13 @@
     setLevel: function (level) {
       if (ready()) {
         var text = 'level:' + parseInt(level, 10);
-        commit(applyText(core.resolved, text), true, { level: levelOf(text) });
+        commit(applyText(core.resolved, text), true, { level: window.VeilState.levelOf(text) });
       }
     },
     apply: function (state) {
       if (ready()) {
         var text = String(state || '');
-        commit(applyText(core.resolved, text), false, { level: levelOf(text) });
+        commit(applyText(core.resolved, text), false, { level: window.VeilState.levelOf(text) });
       }
     },
     state: function () {
@@ -358,7 +348,7 @@
   // A refused stored state stays in storage, because another page can
   // accept it.
   function startState(adapter, documentState) {
-    var stored = readStored();
+    var stored = readStored(storageKey());
     var storedState = stored
       ? window.VeilState.apply(documentState, storedText(stored))[0]
       : documentState;
@@ -375,7 +365,7 @@
       log('warn', 'the URL state "' + text + '" hides all the content, so veil does not apply it');
       return storedState;
     }
-    remember(urlState, levelOf(text));
+    remember(urlState, window.VeilState.levelOf(text));
     return urlState;
   }
 
@@ -425,7 +415,7 @@
   // The back and forward cache restores a page with the state it had when
   // the reader left it, so the page reads the stored state again.
   window.addEventListener('pageshow', function (event) {
-    var stored = event.persisted && core.started ? readStored() : null;
+    var stored = event.persisted && core.started ? readStored(storageKey()) : null;
     if (!stored) {
       return;
     }

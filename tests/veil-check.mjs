@@ -353,7 +353,7 @@ async function revealDeck(t, ctx) {
     'a change that arrives during a change waits for it, and the deck, the state and the URL agree',
     { ids: d.ids, nested },
   );
-  const nestedStored = await page.evaluate(() => JSON.parse(sessionStorage.getItem('veil:/')));
+  const nestedStored = await readStored(page);
   t.ok(
     nestedStored && nestedStored.level === 0 && nestedStored.groups.backup === true,
     'a change that arrives during a change leaves the latest state in storage',
