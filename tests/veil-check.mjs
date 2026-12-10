@@ -672,6 +672,9 @@ async function htmlSession(t, ctx) {
   );
   await page.evaluate(() => window.Veil.setLevel(1));
   t.equal((await readStored(page)).level, 1, 'a level change writes the stored level');
+  await writeStored(page, { level: 5, groups: { other: true, backup: true } });
+  await page.evaluate(() => window.Veil.hide('advanced'));
+  t.equal((await readStored(page)).level, 0, 'a ladder group change writes the new level');
 
   await reopen(page, '?veil=level:2,-backup');
   t.equal(
