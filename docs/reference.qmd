@@ -137,7 +137,8 @@ See [Authoring](authoring.qmd#positions-that-veil-does-not-support) for the alte
 :::
 
 - A block cannot span two slides.
-- The state does not follow the reader to another page of a book or a website.
+- In a book or a website, the state stays in one browser tab.
+  See [State and sharing](state.qmd#books-and-websites).
 - Quarto search indexes hidden content.
 - Chalkboard drawings use slide indices, so they can move after a change.
   See [Reveal.js notes](reveal-notes.qmd).

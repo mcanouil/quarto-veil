@@ -31,10 +31,11 @@ From lowest to highest:
 
 1. The `shown` values in `groups`.
 2. The `state` option.
-3. The URL query parameter `veil`, for example `?veil=level:2,-backup`.
+3. The state of the session, in a book or a website.
+4. The URL query parameter `veil`, for example `?veil=level:2,-backup`.
 
 The runtime and the formats without the runtime use the same order.
-Only the runtime reads the URL.
+Only the runtime reads the session and the URL.
 
 ## The URL
 
@@ -81,9 +82,36 @@ quarto render talk.qmd --to typst --metadata-file intro.yml
 
 Here, `intro.yml` holds the `extensions: veil:` block.
 
+## Books and websites
+
+In a Quarto book or website, the state follows the reader to the other pages of the same project.
+The runtime keeps the state in `sessionStorage`, the storage of the browser tab.
+
+- A change of state on a page writes the level and the groups of that page.
+  The groups of other pages stay as they are.
+- A page that opens reads the stored state, but does not change it.
+  Thus a page with fewer levels does not lower the level of the other pages.
+- A URL with `veil` sets the state of the page and of the next pages.
+- The URL stays the same until the reader changes the state.
+
+Declare the groups and the levels in `_quarto.yml`, so that a level means the same audience on each page.
+
+```yaml
+extensions:
+  veil:
+    groups:
+      - name: advanced
+        level: 1
+      - name: backup
+```
+
+A document outside a project keeps the state for its own page only.
+
 ## Limits
 
-- The state does not follow the reader to another page of a book or a website.
+- The state stays in one browser tab.
+  A new tab can start without it, depending on the browser.
 - Quarto search indexes hidden content.
+  A search result can open a section that is hidden.
 - Two browser tabs of the same deck do not sync each other.
   Each speaker view follows the deck that opened it.
