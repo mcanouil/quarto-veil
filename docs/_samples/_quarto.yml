@@ -1,0 +1,23 @@
+# The samples are a project of their own, so the documentation website does not
+# wrap them in its sidebar, footer and theme. ../_scripts/render-samples.sh
+# renders it, and ../_scripts/capture.sh captures the shots of ../shashin.yml.
+project:
+  type: default
+  output-dir: _output
+
+# A fixed date keeps the screenshots the same from one build to the next.
+date: 2026-12-01
+lang: en-GB
+author: "Mickaël Canouil"
+title: "Quarterly review"
+subtitle: "One report for the team and for the board"
+
+filters:
+  - veil
+
+extensions:
+  veil:
+    groups:
+      - name: draft
+        shown: true
+        label: Draft

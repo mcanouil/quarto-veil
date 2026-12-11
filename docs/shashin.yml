@@ -1,0 +1,73 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: ""
+inputs:
+  - _samples
+  - ../_extensions/veil
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: veil-html-light
+    source: _output/veil.html
+    kind: html
+    viewport: {width: 1280, height: 800}
+  - name: veil-html-dark
+    source: _output/veil.html
+    kind: html
+    scheme: dark
+    viewport: {width: 1280, height: 800}
+  - name: veil-html-hidden
+    source: _output/veil.html
+    kind: html
+    viewport: {width: 1280, height: 800}
+    steps:
+      - press: u
+      - click: .veil-popover .veil-switch
+  - name: veil-revealjs-title
+    source: _output/veil-revealjs.html
+    kind: revealjs
+    target: "#/title-slide"
+    viewport: {width: 1280, height: 720}
+  - name: veil-revealjs-releases
+    source: _output/veil-revealjs.html
+    kind: revealjs
+    target: "#/releases"
+    viewport: {width: 1280, height: 720}
+  - name: veil-revealjs-popover
+    source: _output/veil-revealjs.html
+    kind: revealjs
+    target: "#/draft-notes"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: u
+  - name: veil-typst-1
+    source: _output/veil-typst.pdf
+    kind: pdf
+    target: "1"
+  - name: veil-typst-2
+    source: _output/veil-typst.pdf
+    kind: pdf
+    target: "2"
+  - name: veil-typst-hidden-1
+    source: _output/veil-hidden-typst.pdf
+    kind: pdf
+    target: "1"
+  - name: veil-pdf-1
+    source: _output/veil-latex.pdf
+    kind: pdf
+    target: "1"
+  - name: veil-pdf-hidden-1
+    source: _output/veil-hidden-latex.pdf
+    kind: pdf
+    target: "1"
+  - name: veil-docx-1
+    source: _output/veil.docx
+    kind: docx
+    target: "1"
+  - name: veil-docx-hidden-1
+    source: _output/veil-hidden.docx
+    kind: docx
+    target: "1"

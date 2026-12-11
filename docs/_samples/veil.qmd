@@ -1,0 +1,21 @@
+---
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    format-links: false
+    toc: false
+  revealjs:
+    output-file: veil-revealjs.html
+    revealjs-plugins:
+      - veil
+  typst:
+    output-file: veil-typst.pdf
+  pdf:
+    output-file: veil-latex.pdf
+  docx: default
+---
+
+{{< include _veil-body.qmd >}}

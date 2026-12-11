@@ -1,0 +1,59 @@
+## Summary
+
+The team shipped three releases this quarter.
+Each release fixed the bugs that users reported first.
+The next quarter starts with the work on the new parser.
+
+[The parser estimate is still open.]{.veil group="draft"}
+
+## Releases
+
+The first release added the export to Word.
+The second release made the build twice as fast.
+The third release closed the last open security report.
+
+::: {.callout-note .veil group="draft"}
+## Before you share
+
+Check the release dates with the team before this report goes out.
+:::
+
+## Draft notes {.veil group="draft"}
+
+These notes are for the team only.
+
+- Ask for a second reviewer on the parser.
+- Move the old export code out of the main package.
+- Find a date for the next planning meeting.
+
+## Next quarter
+
+The parser is the main piece of work.
+A second piece of work is the new documentation website.
+The team keeps one day a week for bug reports.
+
+| Work | Owner | Weeks |
+| --- | --- | --- |
+| Parser | Ana | 6 |
+| Website | Tom | 3 |
+| Bug reports | All | 12 |
+
+: Plan for the next quarter.
+
+## Risks
+
+The parser depends on a library that has no stable release.
+If the library changes, the work can take two more weeks.
+The team will check the library each month.
+
+## Appendix: budget {.veil group="draft"}
+
+The budget is a first estimate, so it stays inside the team.
+
+| Work | Cost | Status |
+| --- | --- | --- |
+| Parser | 30,000 | Not approved |
+| Website | 8,000 | Approved |
+| Bug reports | 12,000 | Approved |
+
+: Budget for the next quarter, in pounds.

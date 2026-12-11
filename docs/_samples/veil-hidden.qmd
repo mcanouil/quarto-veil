@@ -1,0 +1,13 @@
+---
+format:
+  typst:
+    output-file: veil-hidden-typst.pdf
+  pdf:
+    output-file: veil-hidden-latex.pdf
+  docx: default
+extensions:
+  veil:
+    state: "-draft"
+---
+
+{{< include _veil-body.qmd >}}
