@@ -45,3 +45,15 @@ The team keeps one day a week for bug reports.
 The parser depends on a library that has no stable release.
 If the library changes, the work can take two more weeks.
 The team will check the library each month.
+
+## Appendix: budget {.veil group="draft"}
+
+The budget is a first estimate, so it stays inside the team.
+
+| Work | Cost | Status |
+| --- | --- | --- |
+| Parser | 30,000 | Not approved |
+| Website | 8,000 | Approved |
+| Bug reports | 12,000 | Approved |
+
+: Budget for the next quarter, in pounds.

@@ -16,6 +16,10 @@
 # The shashin version below is the one that made the committed images, so a
 # change to it changes the digest in docs/assets/gallery/inputs.sha256.
 #
+# Before a commit that touches the samples, these scripts or the extension, run
+# `shashin digest --check docs/shashin.yml`. It exits 1 when the images are
+# older than their inputs; run this script again and commit the result.
+#
 
 set -euo pipefail
 

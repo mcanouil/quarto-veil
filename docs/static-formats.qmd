@@ -24,7 +24,7 @@ See [State and sharing](state.qmd#options-for-one-format).
 
 Each pair below comes from one source, rendered twice.
 The first render shows the group `draft`.
-The second render sets `state: "-draft"`, so Veil removes the draft sentence, the callout, and the section `Draft notes`.
+The second render sets `state: "-draft"`, so Veil removes the draft sentence, the callout, and the sections `Draft notes` and `Appendix: budget`.
 
 ::: {.panel-tabset}
 

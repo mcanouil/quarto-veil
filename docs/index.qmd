@@ -99,7 +99,7 @@ In the other formats, Veil removes the hidden group when it renders.
 
 ![Page 1](assets/gallery/veil-typst-1.png){group="typst" fig-alt="Page 1 of the report rendered with Typst, with the draft sentence, callout and section." width="935" height="1210" loading="lazy"}
 
-![Page 2](assets/gallery/veil-typst-2.png){group="typst" fig-alt="Page 2 of the report rendered with Typst, with the Risks section." width="935" height="1210" loading="lazy"}
+![Page 2](assets/gallery/veil-typst-2.png){group="typst" fig-alt="Page 2 of the report rendered with Typst, with the Risks section and a budget appendix from the draft group." width="935" height="1210" loading="lazy"}
 
 ![Page 1, group hidden](assets/gallery/veil-typst-hidden-1.png){group="typst" fig-alt="Page 1 of the Typst report rendered with the draft group hidden: the draft sentence, callout and section are gone." width="935" height="1210" loading="lazy"}
 
