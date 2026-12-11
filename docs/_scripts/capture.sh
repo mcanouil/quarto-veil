@@ -20,7 +20,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MANIFEST="${SCRIPT_DIR}/../shashin.yml"
+DOCS_DIR="$(dirname "${SCRIPT_DIR}")"
+MANIFEST="${DOCS_DIR}/shashin.yml"
 
 SHASHIN_REVISION="0.2.0"
 

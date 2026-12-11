@@ -44,16 +44,16 @@ shots:
     steps:
       - press: u
   - name: veil-typst-1
-    source: veil.typ
-    kind: typst
+    source: _output/veil-typst.pdf
+    kind: pdf
     target: "1"
   - name: veil-typst-2
-    source: veil.typ
-    kind: typst
+    source: _output/veil-typst.pdf
+    kind: pdf
     target: "2"
   - name: veil-typst-hidden-1
-    source: veil-hidden.typ
-    kind: typst
+    source: _output/veil-hidden-typst.pdf
+    kind: pdf
     target: "1"
   - name: veil-pdf-1
     source: _output/veil-latex.pdf

@@ -12,7 +12,7 @@ The first release added the export to Word.
 The second release made the build twice as fast.
 The third release closed the last open security report.
 
-::: {.callout-note .veil group="draft" icon="false"}
+::: {.callout-note .veil group="draft"}
 ## Before you share
 
 Check the release dates with the team before this report goes out.

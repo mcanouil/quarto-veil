@@ -28,4 +28,3 @@
 # The samples render here; docs/_scripts/capture.sh renders them again.
 /_samples/_output/
 /_samples/_extensions/
-/_samples/*.typ

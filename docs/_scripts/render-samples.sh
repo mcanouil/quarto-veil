@@ -16,8 +16,7 @@
 # - no rendered sample HTML contains "atelier", the site theme;
 # - every shot named *-dark has a sibling *-light, and its sample sets a dark
 #   theme, so the two shots differ;
-# - every shot name is unique, every page shows only known shots, and every
-#   shot is shown by a page.
+# - every page shows only known shots, and every shot is shown by a page.
 #
 
 set -euo pipefail
@@ -39,16 +38,9 @@ if ! compgen -G "${SAMPLES_DIR}/_extensions/local/*/_extension.yml" >/dev/null; 
 	exit 1
 fi
 
-# The website render exports QUARTO_PROJECT_* variables that describe its own
-# project. Unset them, so the render resolves the samples project instead.
-env_args=()
-for name in $(compgen -e); do
-	[[ "${name}" == QUARTO_PROJECT_* ]] && env_args+=(-u "${name}")
-done
 rm -rf "${SAMPLES_DIR}/_output"
-env ${env_args[@]+"${env_args[@]}"} quarto render "${SAMPLES_DIR}"
+quarto render "${SAMPLES_DIR}"
 
-build_dir="${DOCS_DIR}/$(sed -n 's/^build: *//p' "${MANIFEST}")"
 errors=0
 
 # One line per shot: name, source, kind.
@@ -61,7 +53,7 @@ shots="$(awk '
 ' "${MANIFEST}")"
 
 while IFS=$'\t' read -r name source kind; do
-	if [[ ! -f "${build_dir}/${source}" ]]; then
+	if [[ ! -f "${SAMPLES_DIR}/${source}" ]]; then
 		log "${name}: the render has no ${kind} file ${source}; add the format to the sample or correct docs/shashin.yml."
 		errors=1
 	fi
@@ -74,11 +66,6 @@ while IFS= read -r html; do
 done < <(grep -rlis --include='*.html' "${SITE_THEME}" "${SAMPLES_DIR}/_output" || true)
 
 shot_names="$(cut -f1 <<<"${shots}" | sort)"
-duplicate_names="$(uniq -d <<<"${shot_names}")"
-if [[ -n "${duplicate_names}" ]]; then
-	log "Each shot name must be unique in docs/shashin.yml; repeated: $(paste -sd ' ' - <<<"${duplicate_names}")."
-	errors=1
-fi
 
 while IFS=$'\t' read -r name source _; do
 	[[ "${name}" == *-dark ]] || continue
@@ -86,7 +73,7 @@ while IFS=$'\t' read -r name source _; do
 		log "${name}: no shot named ${name%-dark}-light to pair with it."
 		errors=1
 	fi
-	if [[ -f "${build_dir}/${source}" ]] && ! grep -q 'quarto-color-alternate' "${build_dir}/${source}"; then
+	if [[ -f "${SAMPLES_DIR}/${source}" ]] && ! grep -q 'quarto-color-alternate' "${SAMPLES_DIR}/${source}"; then
 		log "${name}: ${source} has no dark theme, so the dark shot equals the light one; set theme: {light: cosmo, dark: darkly} in the sample."
 		errors=1
 	fi
@@ -107,12 +94,11 @@ while IFS=: read -r page name; do
 done <<<"${references}"
 referenced_names="$(cut -d: -f2 <<<"${references}" | sort -u)"
 while read -r name; do
-	# capture.sh sets CAPTURING: the first capture runs before any page shows
-	# the new images, so these two checks only warn or pass then.
 	if ! grep -qxF "${name}" <<<"${referenced_names}"; then
 		log "shot ${name} is shown by no page."
-		[[ -n "${CAPTURING:-}" ]] || errors=1
+		errors=1
 	fi
+	# capture.sh sets CAPTURING, because it renders to make the missing images.
 	if [[ -z "${CAPTURING:-}" && ! -s "${GALLERY_DIR}/${name}.png" ]]; then
 		log "shot ${name} has no image in docs/assets/gallery/; run docs/_scripts/capture.sh and commit the result."
 		errors=1

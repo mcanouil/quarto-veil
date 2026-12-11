@@ -1,19 +1,12 @@
 ---
-title: "Quarterly review"
-subtitle: "One report for the team and for the board"
 format:
   typst:
     output-file: veil-hidden-typst.pdf
-    keep-typ: true
   pdf:
     output-file: veil-hidden-latex.pdf
   docx: default
 extensions:
   veil:
-    groups:
-      - name: draft
-        shown: true
-        label: Draft
     state: "-draft"
 ---
 
