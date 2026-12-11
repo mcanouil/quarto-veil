@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -55,6 +56,72 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 :::
 
 :::
+
+:::
+
+:::
+
+## See it in each format
+
+The same report, rendered to each format that Veil supports.
+In HTML and Reveal.js, the reader hides a group in the browser.
+In the other formats, Veil removes the hidden group when it renders.
+
+::: {.panel-tabset}
+
+## HTML
+
+::: {layout-ncol=3}
+
+![Light scheme](assets/gallery/veil-html-light.png){group="html" fig-alt="A report rendered to HTML in the light scheme, with the draft group shown." width="1280" height="800" loading="lazy"}
+
+![Dark scheme](assets/gallery/veil-html-dark.png){group="html" fig-alt="The same HTML report in the dark scheme." width="1280" height="800" loading="lazy"}
+
+![Group hidden](assets/gallery/veil-html-hidden.png){group="html" fig-alt="The HTML report with the Veil popover open and the Draft switch off: the draft sentence, callout and section are gone, and a toast reads Draft hidden." width="1280" height="800" loading="lazy"}
+
+:::
+
+## Reveal.js
+
+::: {layout-ncol=3}
+
+![Title slide](assets/gallery/veil-revealjs-title.png){group="revealjs" fig-alt="The title slide of the report rendered as a Reveal.js deck." width="1280" height="720" loading="lazy"}
+
+![Content slide](assets/gallery/veil-revealjs-releases.png){group="revealjs" fig-alt="A Reveal.js slide titled Releases, with a callout from the draft group." width="1280" height="720" loading="lazy"}
+
+![Popover open](assets/gallery/veil-revealjs-popover.png){group="revealjs" fig-alt="The Draft notes slide, which belongs to the draft group, with the Veil popover open and the Draft switch on." width="1280" height="720" loading="lazy"}
+
+:::
+
+## Typst
+
+::: {layout-ncol=3}
+
+![Page 1](assets/gallery/veil-typst-1.png){group="typst" fig-alt="Page 1 of the report rendered with Typst, with the draft sentence, callout and section." width="935" height="1210" loading="lazy"}
+
+![Page 2](assets/gallery/veil-typst-2.png){group="typst" fig-alt="Page 2 of the report rendered with Typst, with the Risks section." width="935" height="1210" loading="lazy"}
+
+![Page 1, group hidden](assets/gallery/veil-typst-hidden-1.png){group="typst" fig-alt="Page 1 of the Typst report rendered with the draft group hidden: the draft sentence, callout and section are gone." width="935" height="1210" loading="lazy"}
+
+:::
+
+## PDF
+
+::: {layout-ncol=2}
+
+![Group shown](assets/gallery/veil-pdf-1.png){group="pdf" fig-alt="Page 1 of the report rendered to PDF with LaTeX, with the draft content." width="935" height="1210" loading="lazy"}
+
+![Group hidden](assets/gallery/veil-pdf-hidden-1.png){group="pdf" fig-alt="Page 1 of the LaTeX PDF rendered with the draft group hidden." width="935" height="1210" loading="lazy"}
+
+:::
+
+## Word
+
+::: {layout-ncol=2}
+
+![Group shown](assets/gallery/veil-docx-1.png){group="docx" fig-alt="Page 1 of the report rendered to Word, with the draft content." width="935" height="1210" loading="lazy"}
+
+![Group hidden](assets/gallery/veil-docx-hidden-1.png){group="docx" fig-alt="Page 1 of the Word report rendered with the draft group hidden." width="935" height="1210" loading="lazy"}
 
 :::
 

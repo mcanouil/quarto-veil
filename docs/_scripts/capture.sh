@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#
+# Documentation Capture
+# Renders the samples, then captures their screenshots with shashin.
+#
+# @license MIT License
+# @copyright 2026 Mickaël Canouil
+# @author Mickaël Canouil
+#
+# Usage: CHROME_PATH=<browser> capture.sh [<shashin-capture-option>...]
+#
+# Run this script by hand when a sample or the extension changes, and commit
+# docs/assets/gallery/ with its inputs.sha256. The site render never captures:
+# it shows the committed images.
+#
+# The shashin version below is the one that made the committed images, so a
+# change to it changes the digest in docs/assets/gallery/inputs.sha256.
+#
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MANIFEST="${SCRIPT_DIR}/../shashin.yml"
+
+SHASHIN_REVISION="0.2.0"
+
+if ! command -v uvx >/dev/null; then
+	printf '[capture] failed: uvx is missing. Install uv from https://docs.astral.sh/uv/ and run again.\n' >&2
+	exit 1
+fi
+shashin() {
+	uvx --from "git+https://github.com/mcanouil/shashin@${SHASHIN_REVISION}" shashin "$@"
+}
+shashin check "${MANIFEST}"
+
+"${SCRIPT_DIR}/sync-extension.sh"
+# Tells render-samples.sh that a shot with no image yet is expected.
+CAPTURING=1 "${SCRIPT_DIR}/render-samples.sh"
+shashin capture "${MANIFEST}" "$@"

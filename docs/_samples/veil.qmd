@@ -1,0 +1,30 @@
+---
+title: "Quarterly review"
+subtitle: "One report for the team and for the board"
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    format-links: false
+    toc: false
+  revealjs:
+    output-file: veil-revealjs.html
+    revealjs-plugins:
+      - veil
+  typst:
+    output-file: veil-typst.pdf
+    keep-typ: true
+  pdf:
+    output-file: veil-latex.pdf
+  docx: default
+extensions:
+  veil:
+    groups:
+      - name: draft
+        shown: true
+        label: Draft
+---
+
+{{< include _veil-body.qmd >}}
