@@ -1,0 +1,54 @@
+---
+title: "Installing the parser"
+subtitle: "One guide for three levels of detail"
+format:
+  html:
+    output-file: veil-clip.html
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    format-links: false
+    toc: false
+extensions:
+  veil:
+    groups:
+      - name: basic
+        level: 1
+        shown: true
+        label: Basic
+      - name: advanced
+        level: 2
+        shown: false
+        label: Advanced
+      - name: expert
+        level: 3
+        shown: false
+        label: Expert
+---
+
+## Install
+
+Download the release and run the installer.
+The parser is ready when the command `parser --version` prints a number.
+
+::: {.callout-tip .veil group="basic"}
+## Basic
+
+Use the default settings.
+They suit most projects.
+:::
+
+::: {.callout-note .veil group="advanced"}
+## Advanced
+
+Set the cache folder with `PARSER_CACHE`.
+The cache makes a second run twice as fast.
+:::
+
+::: {.callout-warning .veil group="expert"}
+## Expert
+
+Build the parser from source to change the grammar.
+This takes about ten minutes.
+:::

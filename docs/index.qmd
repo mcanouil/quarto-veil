@@ -71,6 +71,8 @@ In the other formats, Veil removes the hidden group when it renders.
 
 ## HTML
 
+{{< clip assets/gallery/veil-clip.mp4 poster=assets/gallery/veil-clip-poster.png figcaption="Open the popover, pick a level, then step through the levels with the [ and ] keys." loop >}}
+
 ::: {layout-ncol=3}
 
 ![Light scheme](assets/gallery/veil-html-light.png){group="html" fig-alt="A report rendered to HTML in the light scheme, with the draft group shown." width="1280" height="800" loading="lazy"}

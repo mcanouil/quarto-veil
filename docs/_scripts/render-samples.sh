@@ -16,7 +16,8 @@
 # - no rendered sample HTML contains "atelier", the site theme;
 # - every shot named *-dark has a sibling *-light, and its sample sets a dark
 #   theme, so the two shots differ;
-# - every page shows only known shots, and every shot is shown by a page.
+# - every page shows only known shots, and every shot is shown by a page,
+#   as a PNG image or, for a video shot, an MP4 clip.
 #
 
 set -euo pipefail
@@ -27,13 +28,14 @@ SAMPLES_DIR="${DOCS_DIR}/_samples"
 MANIFEST="${DOCS_DIR}/shashin.yml"
 GALLERY_DIR="${DOCS_DIR}/assets/gallery"
 # The theme of the website, which no sample may pick up.
-SITE_THEME="atelier"
+SITE_THEME="${SITE_THEME:-atelier}"
 
 log() {
 	printf '[render-samples] %s\n' "$*" >&2
 }
 
-if ! compgen -G "${SAMPLES_DIR}/_extensions/local/*/_extension.yml" >/dev/null; then
+if [[ -x "${SCRIPT_DIR}/sync-extension.sh" ]] &&
+	! compgen -G "${SAMPLES_DIR}/_extensions/local/*/_extension.yml" >/dev/null; then
 	log "No extension copy under docs/_samples/_extensions/local/; run docs/_scripts/sync-extension.sh first."
 	exit 1
 fi
@@ -81,9 +83,9 @@ done <<<"${shots}"
 
 references="$(
 	cd "${DOCS_DIR}" || exit 1
-	{ grep -rHo --include='*.qmd' --exclude-dir='_samples' --exclude-dir='_extensions' \
-		'assets/gallery/[A-Za-z0-9_-]*\.png' . || true; } |
-		sed 's|^\./||; s|assets/gallery/||; s|\.png$||' | sort -u
+	{ grep -rHoE --include='*.qmd' --exclude-dir='_samples' --exclude-dir='_extensions' \
+		'assets/gallery/[A-Za-z0-9_-]*\.(png|mp4)' . || true; } |
+		sed -E 's|^\./||; s|assets/gallery/||; s/\.(png|mp4)$//' | sort -u
 )"
 while IFS=: read -r page name; do
 	[[ -z "${name}" ]] && continue
@@ -99,7 +101,8 @@ while read -r name; do
 		errors=1
 	fi
 	# capture.sh sets CAPTURING, because it renders to make the missing images.
-	if [[ -z "${CAPTURING:-}" && ! -s "${GALLERY_DIR}/${name}.png" ]]; then
+	# A video shot makes an MP4, every other shot a PNG.
+	if [[ -z "${CAPTURING:-}" && ! -s "${GALLERY_DIR}/${name}.png" && ! -s "${GALLERY_DIR}/${name}.mp4" ]]; then
 		log "shot ${name} has no image in docs/assets/gallery/; run docs/_scripts/capture.sh and commit the result."
 		errors=1
 	fi

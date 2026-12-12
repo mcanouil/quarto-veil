@@ -71,3 +71,27 @@ shots:
     source: _output/veil-hidden.docx
     kind: docx
     target: "1"
+  - name: veil-clip
+    source: _output/veil-clip.html
+    kind: video
+    viewport: {width: 960, height: 540}
+    aria-label: "A reader changes the detail level of a guide with the Veil popover and the square bracket keys."
+    description: "A guide titled Installing the parser shows an Install section and a Basic tip. The reader presses u, and the Veil popover opens with a level control. The reader selects the Expert level, and an Advanced note and an Expert warning appear. The reader closes the popover and presses the left bracket key twice, and the Expert warning and then the Advanced note leave the page. The reader presses the right bracket key, and the Advanced note comes back."
+    steps:
+      - wait: 800
+      - press: u
+      - wait: 1200
+      - click: ".veil-ladder .veil-segment:nth-child(4)"
+      - wait: 1500
+      - press: Escape
+      - wait: 800
+      - press: "["
+      - wait: 1300
+      - press: "["
+      - wait: 1300
+      - press: "]"
+      - wait: 1500
+  - name: veil-clip-poster
+    source: _output/veil-clip.html
+    kind: html
+    viewport: {width: 960, height: 540}
