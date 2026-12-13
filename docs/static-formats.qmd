@@ -64,7 +64,7 @@ The second render sets `state: "-draft"`, so Veil removes the draft sentence, th
 
 In formats without the runtime, `.veil` is close to Quarto conditional content.
 
-| | `.veil` | `.content-visible` and `.content-hidden` |
+| Aspect | `.veil` | `.content-visible` and `.content-hidden` |
 | --- | --- | --- |
 | Chosen by | Group names and the state. | The format, or a metadata value. |
 | Changes in the browser | Yes, in `html` and `revealjs`. | No. The choice is made at render time. |

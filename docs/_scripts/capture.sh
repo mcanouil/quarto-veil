@@ -27,7 +27,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOCS_DIR="$(dirname "${SCRIPT_DIR}")"
 MANIFEST="${DOCS_DIR}/shashin.yml"
 
-SHASHIN_REVISION="0.2.0"
+SHASHIN_REVISION="0.3.0"
 
 if ! command -v uvx >/dev/null; then
 	printf '[capture] failed: uvx is missing. Install uv from https://docs.astral.sh/uv/ and run again.\n' >&2
