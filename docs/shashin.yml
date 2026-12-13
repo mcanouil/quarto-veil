@@ -26,16 +26,19 @@ shots:
     steps:
       - press: u
       - click: .veil-popover .veil-switch
-  - name: veil-revealjs-title
-    source: _output/veil-revealjs.html
-    kind: revealjs
-    target: "#/title-slide"
-    viewport: {width: 1280, height: 720}
   - name: veil-revealjs-releases
     source: _output/veil-revealjs.html
     kind: revealjs
     target: "#/releases"
     viewport: {width: 1280, height: 720}
+  - name: veil-revealjs-hidden
+    source: _output/veil-revealjs.html
+    kind: revealjs
+    target: "#/releases"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: u
+      - click: .veil-popover .veil-switch
   - name: veil-revealjs-popover
     source: _output/veil-revealjs.html
     kind: revealjs
