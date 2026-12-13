@@ -71,7 +71,7 @@ In the other formats, Veil removes the hidden group when it renders.
 
 ## HTML
 
-{{< clip assets/gallery/veil-clip.mp4 poster=assets/gallery/veil-clip-poster.png figcaption="Open the popover, pick a level, then step through the levels with the [ and ] keys." loop >}}
+{{< clip assets/gallery/veil-clip.mp4 poster=assets/gallery/veil-clip-poster.png figcaption="Open the popover, pick a level, then step through the levels with the [ and ] keys." autoplay loop >}}
 
 ::: {layout-ncol=3}
 
