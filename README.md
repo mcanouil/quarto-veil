@@ -7,7 +7,7 @@ A hidden slide leaves the deck, so the slide numbers, the progress bar, and the 
 ## Installation
 
 ```bash
-quarto add mcanouil/quarto-veil@0.5.0
+quarto add mcanouil/quarto-veil@0.6.0
 ```
 
 This will install the extension under the `_extensions` subdirectory.
