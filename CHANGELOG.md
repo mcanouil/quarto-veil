@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.6.0 (2026-12-30)
+
 - feat: Keep the veil state across the pages of a book or a website, in the same browser tab.
 
 ## 0.5.0 (2026-12-02)
