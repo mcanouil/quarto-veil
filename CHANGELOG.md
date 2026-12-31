@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: An invalid group name or level now stops the render on Quarto 1 too, where it wrote the page before. Correct the name or the level to render the document again. (#39)
+- fix: A wrong option no longer makes Quarto 2 end with an error. Both versions of Quarto now show a warning and write the page. (#39)
 - docs: Say that Veil is not for confidential content, because hidden content stays in the page source and in the search index. (#38)
 
 ## 0.6.0 (2026-12-30)

@@ -9,6 +9,9 @@ extensions:
       - level: 1
 _quarto:
   tests:
+    run:
+      extension-test:
+        errors: strict
     html:
       shouldError: true
       printsMessage:
