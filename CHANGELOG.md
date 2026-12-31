@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- docs: Say that Veil is not for confidential content, because hidden content stays in the page source and in the search index. (#38)
+
 ## 0.6.0 (2026-12-30)
 
 - feat: Keep the veil state across the pages of a book or a website, in the same browser tab.
