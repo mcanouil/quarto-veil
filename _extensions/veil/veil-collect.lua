@@ -248,8 +248,7 @@ end
 --- Stop the render with a message that names the operation and the bad value.
 --- @param message string What is wrong and how to correct it
 function M.fail(message)
-  log.log_error(EXTENSION_NAME, message)
-  error('[' .. EXTENSION_NAME .. '] ' .. message)
+  log.fail(EXTENSION_NAME, message)
 end
 
 --- Read the groups of a veiled element and check each name.

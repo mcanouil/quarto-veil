@@ -5,6 +5,9 @@ filters:
   - veil
 _quarto:
   tests:
+    run:
+      extension-test:
+        errors: strict
     typst:
       shouldError: true
 ---
