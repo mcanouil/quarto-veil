@@ -63,6 +63,7 @@ The full documentation lives at <https://m.canouil.dev/quarto-veil/>: authoring,
 
 Veil has a runtime for `html` and `revealjs`, where the reader shows and hides groups in the browser.
 In every other format, including `dashboard`, Veil removes the hidden content when it renders.
+In `html` and `revealjs`, hidden content is still in the page source and in the search index of a website, so anyone can read it, and Veil is for presentation rather than access control.
 
 ## Licence
 
